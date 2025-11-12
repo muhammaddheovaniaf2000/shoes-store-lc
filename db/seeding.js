@@ -5,24 +5,26 @@ async function seeding() {
     try {
 
         //! ===== DATA UNTUK CATEGORIES =====
-        let dataCategories = JSON.parse(await fs.readFile('../data/categories.json', 'utf-8')).map(el => {
-            return`'(${el.id})', (${el.name})'`
+        let dataCategories = JSON.parse(await fs.readFile('./data/categories.json', 'utf-8'))
+        dataCategories = dataCategories.map(el => {
+            return`('${el.name}')`
         })
 
         let insCategories = `
-        INSERT INTO "Categories" (id, name)
+        INSERT INTO "Categories" (name)
             VALUES ${dataCategories}
         `
 
 
 
         //! ===== DATA UNTUK CATEGORIES =====
-        let dataShoes = JSON.parse(await fs.readFile('../data/shoes.json', 'utf-8')).map(el => {
-            return`'(${el.id})', (${el.name})', '(${el.categoryId})', '(${el.minSize})', '(${el.maxSize})', '(${el.status})',`
+        let dataShoes = JSON.parse(await fs.readFile('./data/shoes.json', 'utf-8'))
+        dataShoes = dataShoes.map(el => {
+            return`('${el.name}', '${el.categoryId}', '${el.minSize}', '${el.maxSize}', '${el.status}')`
         })
 
         let insShoes= `            
-        INSERT INTO "Shoes" (id, name, "categoryId", "miniSize", "maxSize", status)
+        INSERT INTO "Shoes" (name, "categoryId", "miniSize", "maxSize", status)
         VALUES ${dataShoes}
         `
 
@@ -35,7 +37,8 @@ async function seeding() {
 
 
     } catch (err) {
-        console.log(err, 'ERROR DI SEEDING');
+        console.log('ERROR DI SEEDING');
+        console.log(err);
     }
 }
 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>Shoes List</h1>
+    <a href="/shoes/add"><button>Add New Shoes</button></a>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Size</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        <% shoes.forEach(el => { %>
+         <tr>
+            <td><%= el.id %></td>
+            <td><%= el.name %></td>
+            <td><%= el.categoryName %></td>
+            <td><%= el.size %></td>
+            <td><%= el.status %></td>
+            <td><% if (el.status === "Available") { %>
+            <a href="/shoes/status/<%= el.id %>/discontinue"><button>Set to Discontinued</button></a>
+            
+            <% else { %>
+            <a href="/shoes/status/<%= el.id %>/available"><button>Set To Available</button></a>
+           <% } %>
+           <a href="/shoes/delete/<%= el.id %>"><button>Delete</button></a>
+            <% } %></td>
+         </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
