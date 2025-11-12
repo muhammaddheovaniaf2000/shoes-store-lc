@@ -6,9 +6,6 @@
     <title>Home Page</title>
 </head>
 <body>
-    <h1>Shoes List</h1>
-    <a href="/shoes/add"><button>Add New Shoes</button></a>
-
     <table>
         <tr>
             <th>Id</th>
@@ -28,13 +25,14 @@
             <td><% if (el.status === "Available") { %>
             <a href="/shoes/status/<%= el.id %>/discontinue"><button>Set to Discontinued</button></a>
             
-            <% else { %>
+           <% } else { %>
             <a href="/shoes/status/<%= el.id %>/available"><button>Set To Available</button></a>
            <% } %>
            <a href="/shoes/delete/<%= el.id %>"><button>Delete</button></a>
-            <% } %></td>
+            </td>
          </tr>
         <% }) %>
     </table>
 </body>
 </html>
+

@@ -29,6 +29,24 @@ class Model {
        }
     }
 
+
+    static async addShoes(){
+        try {
+         let query =`
+                INSERT INTO "Shoes" ("name", "categoryId", "minSize", "maxSize", "status")
+                VALUES ($1, $2, $3, $4, $5)
+                 `
+                await pool.query(query, [name, categoryId, minSize, maxSize, status])
+        } catch (err) {
+         console.log(err);
+         throw err
+         
+        }
+     }
+ 
+
+
+
 }
 
 module.exports = Model
