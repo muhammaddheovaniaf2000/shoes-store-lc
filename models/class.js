@@ -5,7 +5,7 @@ class Category {
     }
 }
 
-class Shoe {
+class Shoes {
     constructor(id, name, categoryId, minSize, maxSize, status, categoryName){
         this.id = id
         this.name = name
@@ -14,11 +14,28 @@ class Shoe {
         this.maxSize = maxSize
         this.status = status
         this.categoryId = categoryId
+        this.categoryName = categoryName
     }
 
-    get Size() {
-        return`${this.minSize} - ${this.maxSize}`
+    get allSize () {
+        return `${this.minSize} - ${this.maxSize} `
+    }
+
+    // allSize () {
+    //     return `${this.minSize} - ${this.maxSize} `
+    // }
+
+    static createShoes(obj) {
+        const { id, name, CategoryId, minSize, maxSize, status, categoryName } = obj
+        return new Shoes(id, name, CategoryId, minSize, maxSize, status, categoryName)
+    }
+
+    static bulkCreateShoes(arrOfObj) {
+        return arrOfObj.map(objShoes => {
+            const { id, name, CategoryId, minSize, maxSize, status, categoryName } = objShoes
+            return new Shoes(id, name, CategoryId, minSize, maxSize, status, categoryName)
+        })
     }
 }
 
-module.exports = { Category, Shoe }
+module.exports = { Category, Shoes }
