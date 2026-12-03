@@ -32,7 +32,7 @@
     <label for="category">Category</label>
     <br>
     <select name="category" id="category">
-        <option selected-disabled>-- Select --</option>
+        <option selected disabled>-- Select --</option>
         <% categories.forEach(el => { %>
             <option value="<%= el.id %>"><%= el.name %></option>
         <% }) %>

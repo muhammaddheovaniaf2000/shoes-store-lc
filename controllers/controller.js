@@ -29,6 +29,7 @@ class Controller{
     static async addShoes(req, res) {
         try {
             const { name, category, minSize, maxSize, status } = req.body
+            console.log(req.body);
             
             await Model.addShoes(name, category, minSize, maxSize, status)
             res.redirect("/")
